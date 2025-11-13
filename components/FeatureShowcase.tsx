@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 
 const features = [
@@ -7,19 +8,19 @@ const features = [
     icon: '🤖',
     title: 'AI Coding Assistant',
     description: 'Free AI-powered coding help using advanced language models',
-    gradient: 'from-primary to-purple-600',
+    colors: ['#6366F1', '#8B5CF6'],
   },
   {
     icon: '🎭',
     title: 'Character Roleplay',
     description: 'Chat with 40+ anime characters with unique personalities',
-    gradient: 'from-secondary to-pink-600',
+    colors: ['#EC4899', '#F43F5E'],
   },
   {
     icon: '⚡',
     title: 'One-Click Deploy',
     description: 'Deploy your projects to production instantly with Vercel',
-    gradient: 'from-accent to-green-600',
+    colors: ['#10B981', '#14B8A6'],
   },
 ];
 
@@ -41,10 +42,16 @@ export default function FeatureShowcase() {
               entering={FadeInUp.delay(500 + index * 150).duration(600)}
             >
               <View className="bg-surface/80 backdrop-blur-xl rounded-3xl p-6 border border-slate-700/50 shadow-xl">
-                {/* Icon */}
-                <View className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 items-center justify-center mb-4 border border-primary/30">
+                {/* Icon with Gradient Background */}
+                <LinearGradient
+                  colors={[`${feature.colors[0]}33`, `${feature.colors[1]}33`]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  className="w-16 h-16 rounded-2xl items-center justify-center mb-4"
+                  style={{ borderWidth: 1, borderColor: `${feature.colors[0]}66` }}
+                >
                   <Text className="text-4xl">{feature.icon}</Text>
-                </View>
+                </LinearGradient>
 
                 {/* Title */}
                 <Text className="text-white text-2xl font-bold mb-3">

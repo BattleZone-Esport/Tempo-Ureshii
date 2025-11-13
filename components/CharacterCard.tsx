@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Image, Pressable } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInUp, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Character } from '@/data/characters';
 
@@ -38,12 +39,17 @@ export default function CharacterCard({ character, onPress, index = 0 }: Charact
       <View className="bg-surface/80 backdrop-blur-xl rounded-3xl p-6 border border-slate-700/50 shadow-2xl">
         {/* Character Avatar */}
         <View className="items-center mb-4">
-          <View className="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-secondary p-1 mb-3">
+          <LinearGradient
+            colors={['#6366F1', '#EC4899']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            className="w-24 h-24 rounded-full p-1 mb-3"
+          >
             <Image
               source={{ uri: character.avatar }}
               className="w-full h-full rounded-full bg-slate-800"
             />
-          </View>
+          </LinearGradient>
           
           {/* Badge */}
           <View className="bg-primary/20 px-4 py-1 rounded-full border border-primary/30">
@@ -67,7 +73,7 @@ export default function CharacterCard({ character, onPress, index = 0 }: Charact
         {/* Traits */}
         <View className="flex-row flex-wrap justify-center gap-2 mb-4">
           {character.traits.slice(0, 3).map((trait, idx) => (
-            <View key={idx} className="bg-slate-800/50 px-3 py-1 rounded-full">
+            <View key={idx} className="bg-slate-800/50 px-3 py-1 rounded-full border border-slate-700/50">
               <Text className="text-gray-300 text-xs">{trait}</Text>
             </View>
           ))}
@@ -79,8 +85,15 @@ export default function CharacterCard({ character, onPress, index = 0 }: Charact
         </Text>
 
         {/* Start Chat Button */}
-        <Pressable className="bg-gradient-to-r from-primary to-secondary py-3 rounded-full active:opacity-80">
-          <Text className="text-white font-bold text-center">Start Chat</Text>
+        <Pressable className="active:opacity-80">
+          <LinearGradient
+            colors={['#6366F1', '#EC4899']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            className="py-3 rounded-full"
+          >
+            <Text className="text-white font-bold text-center">Start Chat</Text>
+          </LinearGradient>
         </Pressable>
       </View>
     </AnimatedPressable>

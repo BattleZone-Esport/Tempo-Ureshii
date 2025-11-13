@@ -4,7 +4,18 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { characters } from '@/data/characters';
 import CharacterCard from './CharacterCard';
 
-const series = ['All', 'Naruto', 'Demon Slayer', 'Dr. Stone', 'Classroom of the Elite', 'Rent-a-Girlfriend'];
+const series = [
+  'All',
+  'Naruto',
+  'Demon Slayer',
+  'Dr. Stone',
+  'Classroom of the Elite',
+  'Rent-a-Girlfriend',
+  'One Piece',
+  'Jujutsu Kaisen',
+  'Attack on Titan',
+  'Fullmetal Alchemist'
+];
 
 export default function CharacterGallery() {
   const [selectedSeries, setSelectedSeries] = useState('All');
@@ -20,8 +31,11 @@ export default function CharacterGallery() {
         <Text className="text-4xl font-bold text-white text-center mb-2">
           Character Gallery
         </Text>
-        <Text className="text-xl text-gray-400 text-center mb-8 font-noto">
+        <Text className="text-xl text-gray-400 text-center mb-2 font-noto">
           キャラクターギャラリー
+        </Text>
+        <Text className="text-sm text-gray-500 text-center mb-8">
+          {filteredCharacters.length} Characters Available
         </Text>
 
         {/* Series Filter */}
